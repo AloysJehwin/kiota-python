@@ -26,6 +26,10 @@ For a custom pipeline with request compression, put `CompressionHandler` after
 the compressed body. If a hop rejects the compressed body with HTTP 415, only that
 hop is replayed uncompressed with its remaining retry budget. A bodyless redirect
 is not replayed. HTTPX handles response decompression.
+`SunsetHandler` is not in the default pipeline either. Add it to a custom pipeline to
+record an event on its span whenever a response carries an RFC 8594 `Sunset` header,
+with the sunset date and the `rel="sunset"` link when present. Use
+`SunsetHandlerOption(enabled=False)` to turn it off for a client or a single request.
 
 ## Contributing
 
